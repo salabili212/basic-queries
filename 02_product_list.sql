@@ -1,0 +1,119 @@
+USE northwind;
+
+/*1. What is the name of the table that holds the items Northwind sells?*/
+select * FROM products;
+
+/*2. Write a query to list the product id, product name, and unit price of every
+product.*/
+select ProductID,ProductName,UnitPrice
+FROM products;
+
+/*3. Write a query to list the product id, product name, and unit price of every
+product.  Except this time, sort them in ascending order by price. */
+select ProductID,ProductName,UnitPrice
+From products
+ORDER BY UnitPrice ASC;
+
+/*4. What are the products that we carry where the unit price is $7.50 or less?   */
+SELECT *
+FROM Products
+WHERE UnitPrice <= 7.50;
+
+/*5. What are the products that we carry where we have at least 100 units on hand?
+Order them in descending order by price. */
+select *
+FROM products
+WHERE UnitsInStock >= 100;
+
+/*6. What are the products that we carry where we have at least 100 units on hand?
+Order them in descending order by price.   If two or more have the same price, list
+those in ascending order by product name. */
+select *
+FROM products
+WHERE UnitsInStock >= 100 ORDER BY UnitsInStock DESC,ProductName ASC;
+
+
+/*7. What are the products that we carry where we have no units on hand, but 1 or
+more units of them on backorder?  Order them by product name.*/
+SELECT *
+FROM products
+WHERE UnitsInStock = 0 AND UnitsInStock >= 0
+ORDER BY ProductName ASC;
+
+
+/*8. What is the name of the table that holds the types (categories) of the items
+Northwind sells?*/
+select *
+FROM categories;
+
+
+/*9. Write a query that lists all of the columns and all the rows of the categories table.
+What is the category id of seafood? */
+select *
+FROM categories;
+
+/*10. Examine the Products table.  How does it identify the type (category) of each item
+sold?  Write a query to list all of the seafood items we carry. */
+select *
+FROM products
+WHERE CategoryID = 8;
+
+
+/*11. What are the first and last names of all of the Northwind employees?*/
+select FirstName,LastName,Title
+From employees;
+
+/*12. What employees have "manager" in their titles?*/
+select Title,FirstName,LastName
+FROM employees
+WHERE Title like '%Manager%';
+
+
+/*13. List the distinct job titles in employees. */
+select DISTINCT Title FROM employees;
+
+/*14. What employees have a salary that is between $2000 and $2500?*/
+select *
+From employees
+where Salary between 2000 and 2500;
+
+
+/*15. List all the information about all of Northwind's suppliers.*/
+select *
+FROM suppliers;
+
+/*16. Examine the Products table.  How do you know what supplier supplies each
+product?  Write a query to list all the items that  "Tokyo Traders" supplies to
+Northwind*/
+select *
+FROM products
+where SupplierID = 4;
+
+
+
+
+
+
+
+
+select productID,ProductName,UnitPrice
+FROM products;
+
+select ProductID,ProductName,UnitPrice
+FROM Products
+ORDER BY UnitPrice;
+
+select ProductID,ProductName,UnitPrice
+FROM Products
+WHERE UnitPrice <= 7.50;
+
+select ProductID,ProductName,UnitPrice,UnitsInStock
+FROM Products
+WHERE UnitsInStock >= 100
+ORDER BY UnitPrice DESC;
+
+select ProductID,ProductName,UnitPrice,UnitsInStock
+FROM Products
+WHERE UnitsInStock >= 100
+ORDER BY UnitPrice DESC
+

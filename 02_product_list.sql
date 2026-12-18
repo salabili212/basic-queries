@@ -21,23 +21,26 @@ WHERE UnitPrice <= 7.50;
 
 /*5. What are the products that we carry where we have at least 100 units on hand?
 Order them in descending order by price. */
-select *
+SELECT *
 FROM products
-WHERE UnitsInStock >= 100;
+WHERE UnitsInStock >= 100
+ORDER BY UnitPrice DESC;
 
 /*6. What are the products that we carry where we have at least 100 units on hand?
 Order them in descending order by price.   If two or more have the same price, list
 those in ascending order by product name. */
-select *
+SELECT *
 FROM products
-WHERE UnitsInStock >= 100 ORDER BY UnitsInStock DESC,ProductName ASC;
+WHERE UnitsInStock >= 100
+ORDER BY UnitPrice DESC, ProductName ASC;
 
 
 /*7. What are the products that we carry where we have no units on hand, but 1 or
 more units of them on backorder?  Order them by product name.*/
 SELECT *
 FROM products
-WHERE UnitsInStock = 0 AND UnitsInStock >= 0
+WHERE UnitsInStock = 0
+  AND UnitsOnOrder >= 1
 ORDER BY ProductName ASC;
 
 
@@ -116,4 +119,7 @@ select ProductID,ProductName,UnitPrice,UnitsInStock
 FROM Products
 WHERE UnitsInStock >= 100
 ORDER BY UnitPrice DESC
+
+
+
 
